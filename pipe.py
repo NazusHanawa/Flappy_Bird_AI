@@ -2,21 +2,20 @@ import pygame
 import random
 
 class DoublePipe:
-    def __init__(self, x, y, width, height, gap_size=0, gap_top=0):
+    def __init__(self, x, y, width, height, speed, gap_size):
         self.x = x
         self.y = y
         self.width = width
         self.height = height
         
         self.gap_size = gap_size
-        self.gap_top = gap_top
-        self.gap_bottom = gap_top + gap_size
+        self.randomize_gap_position()
         
         self.color = (100, 100, 100)
-        self.x_speed = 200
+        self.speed = speed
 
     def update(self, dt):
-        self.x -= self.x_speed * dt
+        self.x -= self.speed * dt
 
     def draw(self, screen):
         top_rect = pygame.Rect(
