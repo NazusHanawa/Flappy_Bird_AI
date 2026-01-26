@@ -1,8 +1,10 @@
 
 class CollisionManager:
-    def __init__(self, pipe_manager, population):
+    def __init__(self, pipe_manager, population, sky, ground):
         self.pipe_manager = pipe_manager
         self.population = population
+        self.sky = sky
+        self.ground = ground
         
         self.next_pipe = self.pipe_manager.pipes[0]
         self.next_pipe.color = (100, 0, 0)
@@ -15,6 +17,21 @@ class CollisionManager:
         for bird_i, bird in enumerate(self.population.birds[::-1]):
             if self._is_colliding(self.next_pipe, bird):
                 self.population.mark_bird_as_dead(total_birds - bird_i - 1)
+                continue
+            
+            if bird.y <= self.sky:
+                self.population.mark_bird_as_dead(total_birds - bird_i - 1)
+                continue
+            
+            if bird.y >= self.ground:
+                self.population.mark_bird_as_dead(total_birds - bird_i - 1)
+                continue
+            
+    def reset(self):
+        self.next_pipe.color = (100, 100, 100)
+        
+        self.next_pipe = self.pipe_manager.pipes[0]
+        self.next_pipe.color = (100, 0, 0)
                 
     def _is_colliding(self, pipe, bird):
         if -bird.width <= bird.x - pipe.x <= pipe.width:

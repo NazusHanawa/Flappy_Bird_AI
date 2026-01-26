@@ -3,13 +3,11 @@ import random
 from components.bird import Bird
 
 class Population:
-    def __init__(self, size, bird_spawn_x, bird_spawn_y, bird_width, bird_height, sky, ground, bird_vision):
+    def __init__(self, size, bird_spawn_x, bird_spawn_y, bird_width, bird_height, bird_vision):
         self.bird_spawn_x = bird_spawn_x
         self.bird_spawn_y = bird_spawn_y
         self.bird_width = bird_width
         self.bird_height = bird_height
-        self.sky = sky
-        self.ground = ground
         self.bird_vision = bird_vision
         self.generation = 0
         
@@ -21,7 +19,8 @@ class Population:
     def update(self, dt):
         self.bird_vision.update()
         for bird in self.birds:
-            bird.update(dt)
+            vision = self.bird_vision.get_vision_data(bird)
+            bird.update(dt, vision)
                 
     def draw(self, screen):
         for bird in self.birds:
@@ -29,6 +28,7 @@ class Population:
             
     def mark_bird_as_dead(self, bird_i):
         dead_bird = self.birds.pop(bird_i)
+        dead_bird.y = self.bird_spawn_y
         self.dead_birds.append(dead_bird)
         
     def extinct(self):
@@ -60,8 +60,5 @@ class Population:
                 self.bird_width,
                 self.bird_height,
                 color,
-                self.sky,
-                self.ground,
-                self.bird_vision
             )
             self.birds.append(new_bird)

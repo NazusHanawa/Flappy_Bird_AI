@@ -65,9 +65,10 @@ class Brain:
             from_node = connection.from_node
             from_node.connections.append(connection)
                     
-    def _feed_forward(self, vision):
+    def _feed_forward(self, inputs):
+        
         for i in range(self.num_inputs):
-            self.nodes[i].output_value = vision[i]
+            self.nodes[i].output_value = inputs[i]
         
         self.nodes[self.num_inputs].output_value = 1 # Bias value
         
