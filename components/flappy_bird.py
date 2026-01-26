@@ -6,12 +6,14 @@ class GameFlappyBird:
             width, height, fps_limit, game_speed,
             pipe_manager,
             population,
-            collision_manager
+            collision_manager,
+            score_manager,
+            bird_vision,
+            game_over_manager
         ):
         self.width = width
         self.height = height
         self.screen = pygame.display.set_mode((width, height))
-        
         self.fps_limit = fps_limit
         self.clock = pygame.time.Clock()
         self.dt = 0
@@ -19,8 +21,10 @@ class GameFlappyBird:
         
         self.pipe_manager = pipe_manager
         self.population = population
-        
         self.collision_manager = collision_manager
+        self.score_manager = score_manager
+        self.bird_vision = bird_vision
+        self.game_over_manager = game_over_manager
     
     def start(self):
         self.main_loop()
@@ -47,15 +51,20 @@ class GameFlappyBird:
                     flap = False
         
         self.pipe_manager.update(self.dt)
-        self.population.update(self.dt, flap)
+        self.population.update(self.dt)
         self.collision_manager.update()
+        self.score_manager.update()
+        self.game_over_manager.update()
         
     def draw(self):
         screen = self.screen
         screen.fill("#000000")
 
+        self.collision_manager.update()
         self.pipe_manager.draw(screen)
         self.population.draw(screen)
+        self.bird_vision.draw(screen, self.population.birds)
+        self.score_manager.draw()
         
         pygame.display.flip()
 

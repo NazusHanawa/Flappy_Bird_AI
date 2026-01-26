@@ -1,4 +1,4 @@
-from pipe import DoublePipe
+from components.pipe import DoublePipe
 
 class PipeManager:
     def __init__(self, pipe_spawn_x, pipe_spawn_y, pipes_distance, pipe_width, pipe_height, pipe_speed, pipe_gap_size, loop_x):
@@ -28,6 +28,14 @@ class PipeManager:
     def draw(self, screen):
         for pipe in self.pipes:
             pipe.draw(screen)
+            
+    def reset(self):
+        next_x = self.pipe_spawn_x
+        for pipe in self.pipes:
+            pipe.x = next_x
+            pipe.randomize_gap_position()
+            
+            next_x += self.pipe_width + self.pipes_distance
             
     def _generate_pipes(self):
         total_pipes = self.pipe_spawn_x // (self.pipe_width + self.pipes_distance) + 2
